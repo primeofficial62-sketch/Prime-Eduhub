@@ -5,6 +5,42 @@
 
   document.querySelector("#year").textContent = new Date().getFullYear();
 
+  // Installable app support (Progressive Web App).
+  let deferredInstallPrompt = null;
+  const installButton = document.createElement("button");
+  installButton.type = "button";
+  installButton.className = "pwa-install-button";
+  installButton.textContent = "Install PRIME EDUHUB";
+  installButton.hidden = true;
+  installButton.setAttribute("aria-label", "Install PRIME EDUHUB on this device");
+  document.querySelector(".site-header")?.appendChild(installButton);
+
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installButton.hidden = false;
+  });
+  installButton.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installButton.hidden = true;
+  });
+  window.addEventListener("appinstalled", () => {
+    installButton.hidden = true;
+    deferredInstallPrompt = null;
+  });
+
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        // The site remains fully usable if offline support is unavailable.
+      });
+    });
+  }
+
+
   const closeMenu = () => {
     nav?.classList.remove("open");
     menuButton?.setAttribute("aria-expanded", "false");
