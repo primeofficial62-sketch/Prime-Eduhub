@@ -1,4 +1,4 @@
-const CACHE_NAME = "prime-eduhub-static-v4";
+const CACHE_NAME = "prime-eduhub-static-v5";
 const CORE_ASSETS = ["/", "/index.html", "/auth.html", "/about.html", "/support.html", "/terms.html", "/privacy.html", "/styles.css", "/app.js", "/manifest.json", "/icon.svg"];
 
 self.addEventListener("install", event => {
