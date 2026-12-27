@@ -186,25 +186,30 @@
       scoreLabel.textContent = "Score: " + score + " / " + demoQuestions.length;
       next.disabled = false;
     }));
+    let finished = false;
     next.addEventListener("click", () => {
+      if (finished) {
+        finished = false;
+        questionIndex = 0;
+        score = 0;
+        answers.forEach(button => button.hidden = false);
+        renderQuestion();
+        return;
+      }
       if (!answered) return;
       if (questionIndex < demoQuestions.length - 1) {
         questionIndex++;
         renderQuestion();
       } else {
+        finished = true;
         subject.textContent = "YOUR SAMPLE RESULT";
+        counter.textContent = "DEMO COMPLETE";
         question.textContent = "You scored " + score + " out of " + demoQuestions.length + ".";
         answers.forEach(button => button.hidden = true);
         feedback.textContent = score === 3 ? "Excellent work. Keep that momentum going!" : "Every attempt is a chance to improve. Review the explanations and try again.";
         feedback.className = "demo-feedback is-correct";
         next.disabled = false;
         next.textContent = "Try again ↻";
-        next.onclick = () => {
-          questionIndex = 0; score = 0;
-          answers.forEach(button => button.hidden = false);
-          next.onclick = null;
-          renderQuestion();
-        };
       }
     });
     renderQuestion();
