@@ -10,7 +10,7 @@ The repository contains a responsive static landing page:
 
 - `index.html` — page structure and content
 - `styles.css` — responsive visual system and layouts
-- `app.js` — mobile navigation and rotating hero slider
+- `app.js` — mobile navigation, accessible interactions and hero slider
 
 ## Run locally
 
@@ -24,13 +24,13 @@ Then visit http://localhost:8000.
 
 ## Deployment
 
-This is currently a static front end. It can be deployed to a static hosting provider or served through Cloudflare Pages. Backend services, authentication, exam delivery, user accounts and dynamic content are not connected yet.
+The static landing page is deployed on Cloudflare. The current Worker build serves the repository root as static assets; the deployment command is `npx wrangler deploy`.
 
 ## Brand direction
 
-- Deep navy: `#08172c`
-- Emerald: `#35d6a3`
-- Soft lime: `#c9f36a`
-- Editorial typography and mobile-first layouts
+- Deep navy: `#070d1c`
+- PRIME mint: `#31d3a2`
+- Soft blue and ivory surfaces
+- Editorial typography and responsive layouts
 
 External photography is currently loaded from Unsplash and fonts from Google Fonts. Replace these with approved production assets when ready.
