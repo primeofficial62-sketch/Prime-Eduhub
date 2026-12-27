@@ -10,7 +10,7 @@
   const installButton = document.createElement("button");
   installButton.type = "button";
   installButton.className = "pwa-install-button";
-  installButton.textContent = "Install PRIME EDUHUB";
+  installButton.textContent = "Install app";
   installButton.hidden = true;
   installButton.setAttribute("aria-label", "Install PRIME EDUHUB on this device");
   document.querySelector(".site-header")?.appendChild(installButton);
