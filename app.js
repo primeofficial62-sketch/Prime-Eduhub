@@ -133,4 +133,81 @@
     }, { rootMargin: "-30% 0px -60% 0px" });
     sections.forEach(section => sectionObserver.observe(section));
   }
+
+  // Small, self-contained CBT demo: no account or backend required.
+  const demoQuestions = [
+    { subject:"BIOLOGY · CELL STRUCTURE", question:"Which structure is primarily responsible for energy production in a cell?", answers:["Ribosome","Mitochondrion","Golgi apparatus","Nucleus"], correct:1, explanation:"The mitochondrion is the main site of aerobic respiration and ATP production in most eukaryotic cells." },
+    { subject:"MATHEMATICS · ALGEBRA", question:"If 3x + 5 = 20, what is the value of x?", answers:["3","5","8","15"], correct:1, explanation:"Subtract 5 from both sides to get 3x = 15, then divide by 3. Therefore, x = 5." },
+    { subject:"ENGLISH · GRAMMAR", question:"Choose the word that is closest in meaning to “brief”.", answers:["Lengthy","Concise","Unclear","Distant"], correct:1, explanation:"“Concise” means brief and expressed using only the words needed." }
+  ];
+  const demo = document.querySelector("#cbt-demo");
+  if (demo) {
+    let questionIndex = 0, score = 0, answered = false;
+    const subject = demo.querySelector(".demo-subject");
+    const question = demo.querySelector(".demo-question");
+    const answers = [...demo.querySelectorAll(".demo-answer")];
+    const feedback = demo.querySelector(".demo-feedback");
+    const counter = demo.querySelector(".demo-counter");
+    const scoreLabel = demo.querySelector(".demo-score");
+    const next = demo.querySelector(".demo-next");
+    const progress = demo.querySelector(".demo-progress-fill");
+    const renderQuestion = () => {
+      const item = demoQuestions[questionIndex];
+      answered = false;
+      subject.textContent = item.subject;
+      question.textContent = item.question;
+      counter.textContent = "QUESTION " + String(questionIndex + 1).padStart(2,"0") + " / " + demoQuestions.length;
+      progress.style.width = ((questionIndex + 1) / demoQuestions.length * 100) + "%";
+      feedback.textContent = "Choose an answer to see instant feedback.";
+      feedback.className = "demo-feedback";
+      next.disabled = true;
+      next.innerHTML = questionIndex === demoQuestions.length - 1 ? "See my result →" : "Next question →";
+      answers.forEach((button,index) => {
+        button.disabled = false;
+        button.classList.remove("correct","incorrect");
+        button.querySelector("b").textContent = String.fromCharCode(65 + index);
+        button.querySelector("span").textContent = item.answers[index];
+      });
+      scoreLabel.textContent = "Score: " + score + " / " + demoQuestions.length;
+    };
+    answers.forEach((button,index) => button.addEventListener("click", () => {
+      if (answered) return;
+      answered = true;
+      const item = demoQuestions[questionIndex];
+      const correct = index === item.correct;
+      if (correct) score++;
+      answers.forEach((option,i) => {
+        option.disabled = true;
+        if (i === item.correct) option.classList.add("correct");
+        else if (i === index) option.classList.add("incorrect");
+      });
+      feedback.textContent = (correct ? "Correct. " : "Not quite. ") + item.explanation;
+      feedback.classList.add(correct ? "is-correct" : "is-wrong");
+      scoreLabel.textContent = "Score: " + score + " / " + demoQuestions.length;
+      next.disabled = false;
+    }));
+    next.addEventListener("click", () => {
+      if (!answered) return;
+      if (questionIndex < demoQuestions.length - 1) {
+        questionIndex++;
+        renderQuestion();
+      } else {
+        subject.textContent = "YOUR SAMPLE RESULT";
+        question.textContent = "You scored " + score + " out of " + demoQuestions.length + ".";
+        answers.forEach(button => button.hidden = true);
+        feedback.textContent = score === 3 ? "Excellent work. Keep that momentum going!" : "Every attempt is a chance to improve. Review the explanations and try again.";
+        feedback.className = "demo-feedback is-correct";
+        next.disabled = false;
+        next.textContent = "Try again ↻";
+        next.onclick = () => {
+          questionIndex = 0; score = 0;
+          answers.forEach(button => button.hidden = false);
+          next.onclick = null;
+          renderQuestion();
+        };
+      }
+    });
+    renderQuestion();
+  }
+
 })();
