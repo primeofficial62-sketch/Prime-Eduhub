@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "PRIME EDUHUB",
+  "short_name": "PRIME EDUHUB",
+  "description": "Prepare, practise and progress with exam preparation, CBT practice and student learning resources.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#08172c",
+  "orientation": "portrait-primary",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
