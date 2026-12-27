@@ -92,7 +92,7 @@
   startSlider();
 
   const revealTargets = document.querySelectorAll(
-    ".section-intro,.exam-card,.practice-copy,.quiz-preview,.progress-copy,.progress-board,.learning-card,.resource-layout>div,.opportunity-layout>div,.community-art,.community-copy,.cta-inner"
+    ".section-intro,.exam-card,.practice-copy,.quiz-preview,.progress-copy,.progress-board,.learning-card,.resource-layout>div,.opportunity-layout>div,.course-preview-card,.opportunity-card,.student-stories-layout>div,.story-invite,.community-art,.community-copy,.cta-inner"
   );
 
   revealTargets.forEach((element, index) => {
