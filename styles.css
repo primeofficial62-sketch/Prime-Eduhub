@@ -221,3 +221,13 @@ body{background:#f3f7f5;color:var(--ink);overflow-x:hidden}
 .story-invite small{display:block;margin-top:12px;font-size:8px;color:#98a39f}
 @media(max-width:1000px){.opportunity-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.course-preview-grid{gap:12px}.course-preview-card{padding:20px}}
 @media(max-width:680px){.course-preview-section{padding-top:67px;padding-bottom:70px}.course-preview-grid{grid-template-columns:1fr}.course-preview-card{min-height:0;padding:21px}.opportunity-section{padding:68px 0}.opportunity-heading{display:block}.opportunity-heading h2{font-size:41px}.opportunity-heading>p{margin-top:14px}.opportunity-directory{grid-template-columns:1fr;gap:10px}.opportunity-card{min-height:210px;padding:19px}.student-stories-section{padding:67px 0}.student-stories-layout{grid-template-columns:1fr;gap:25px}.student-stories-layout h2{font-size:36px}.story-invite{padding:23px}}
+
+/* Phase 3: install prompt, accessibility and responsive refinements */
+.pwa-install-button{border:0;border-radius:999px;background:var(--green);color:#071426;padding:12px 17px;font:700 10px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 8px 22px #08172c18;transition:transform .2s,box-shadow .2s}
+.pwa-install-button:hover{transform:translateY(-2px);box-shadow:0 12px 26px #08172c25}
+.pwa-install-button[hidden]{display:none}
+:focus-visible{outline:3px solid #159b75;outline-offset:4px}
+a,button{touch-action:manipulation}
+img{max-width:100%;height:auto}
+@media(max-width:680px){.site-header{gap:10px}.pwa-install-button{font-size:9px;padding:10px 12px;margin-left:auto;white-space:nowrap}.menu-toggle{flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){.live-dot,.floating-note,.hero-caption,.hero-image{animation:none!important}}
