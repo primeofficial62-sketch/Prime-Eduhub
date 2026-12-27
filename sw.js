@@ -1,5 +1,5 @@
-const CACHE_NAME = "prime-eduhub-static-v3";
-const CORE_ASSETS = ["/", "/index.html", "/styles.css", "/app.js", "/manifest.json", "/icon.svg"];
+const CACHE_NAME = "prime-eduhub-static-v4";
+const CORE_ASSETS = ["/", "/index.html", "/about.html", "/support.html", "/terms.html", "/privacy.html", "/styles.css", "/app.js", "/manifest.json", "/icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
@@ -19,10 +19,10 @@ self.addEventListener("fetch", event => {
       // Never cache redirects or error responses; always prefer fresh HTML.
       if (response.ok && !response.redirected && response.type === "basic") {
         const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put("/index.html", copy));
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
       }
       return response;
-    }).catch(async () => (await caches.match("/index.html")) || new Response("You are offline. Please reconnect and try again.", {status: 503, headers: {"Content-Type":"text/plain; charset=utf-8"}})));
+    }).catch(async () => (await caches.match(request)) || (await caches.match("/index.html")) || new Response("You are offline. Please reconnect and try again.", {status: 503, headers: {"Content-Type":"text/plain; charset=utf-8"}})));
     return;
   }
 
