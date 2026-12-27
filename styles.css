@@ -158,3 +158,22 @@ body{background:#f3f7f5;color:var(--ink);overflow-x:hidden}
 .footer-bottom{gap:18px}
 @media(max-width:1050px){.footer-expanded{grid-template-columns:1.2fr 1.5fr 1fr;row-gap:30px}.footer-about{grid-row:span 2}}
 @media(max-width:680px){.site-footer{padding:44px 22px 20px}.footer-expanded{grid-template-columns:1fr 1fr;gap:28px 20px}.footer-about{grid-column:1/-1;grid-row:auto}.footer-column:first-of-type{grid-column:1/-1}.footer-column>p{max-width:520px}.footer-bottom{align-items:flex-start;line-height:1.7}}
+
+
+/* Phase 1: interactive CBT sample */
+.hero-actions .text-link{padding:12px 0}
+#cbt-demo{scroll-margin-top:110px}
+.demo-answers{display:grid;gap:10px}
+.demo-answer{width:100%;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font:500 12px "DM Sans",sans-serif;color:inherit}
+.demo-answer span{flex:1}
+.demo-answer:focus-visible,.demo-next:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.demo-answer.correct{border-color:#35d6a3!important;background:#e8faf2!important;color:#12694f!important}
+.demo-answer.incorrect{border-color:#e5a3a3!important;background:#fff0f0!important;color:#9d3636!important}
+.demo-answer:disabled{cursor:default;opacity:1}
+.demo-feedback{min-height:38px;padding:12px 0 2px;color:#aab9c5;font-size:10px;line-height:1.6}
+.demo-feedback.is-correct{color:#79e0b8}.demo-feedback.is-wrong{color:#ffb3b3}
+.demo-next{border:0;background:var(--green);color:#071426;border-radius:999px;padding:10px 15px;font:700 10px "DM Sans",sans-serif;cursor:pointer}
+.demo-next:disabled{opacity:.45;cursor:not-allowed}
+.demo-next span{padding-left:8px}
+.demo-progress-fill{display:block;width:33.333%;transition:width .3s}
+@media(max-width:680px){.demo-answer{padding:11px 12px}.demo-feedback{min-height:44px}}
